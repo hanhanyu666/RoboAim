@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>对抗车擂台 · 回放</title>
+  <link rel="stylesheet" href="style.css?v=1.27">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}
+  </script>
+  <script defer src="livery.js?v=2"></script>
+  <script defer src="render.js?v=1.27"></script>
+  <script defer src="audio.js?v=8"></script>
+  <script defer src="viewer.js?v=1.92.11"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1M3 7v11a1 1 0 0 0 1 1h15l3-8H7l-3 8"/></symbol>
+    <symbol id="icon-observe" viewBox="0 0 24 24"><path d="M3 12h4l3-6 4 12 3-6h4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><path d="M6 6v12m12-12-8 6 8 6z"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M18 6v12M6 6l8 6-8 6z"/></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="icon-speaker-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 10l4 4m0-4-4 4"/></symbol>
+  </svg>
+  <main class="broadcast" aria-label="比赛回放">
+    <canvas id="arena" aria-label="三维擂台"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="hud-header">
+      <a class="brand glass" href="index.html">
+        <span class="brand-mark" aria-hidden="true">武</span>
+        <span>对抗车擂台</span>
+      </a>
+      <div class="score-hud">
+        <section class="scoreboard glass" aria-label="对局比分与状态">
+          <div class="team blue" id="blueTeam">
+            <div class="team-info">
+              <small>蓝方<span class="team-status" id="blueStatus"></span></small>
+              <strong id="blueName">蓝方车辆</strong>
+              <span class="entrant" id="blueEntrant" hidden></span>
+            </div>
+            <b id="blueScore">0</b>
+          </div>
+          <div class="match-clock">
+            <div class="clock-line">
+              <span class="playback-state" id="playbackState" data-state="empty" title="等待回放">等待回放</span>
+              <strong id="time" aria-label="比赛剩余时间">02:00</strong>
+            </div>
+            <small id="occupation" hidden></small>
+          </div>
+          <div class="team yellow" id="yellowTeam">
+            <b id="yellowScore">0</b>
+            <div class="team-info">
+              <small>黄方<span class="team-status" id="yellowStatus"></span></small>
+              <strong id="yellowName">黄方车辆</strong>
+              <span class="entrant" id="yellowEntrant" hidden></span>
+            </div>
+          </div>
+        </section>
+        <p id="resetNotice" class="reset-notice glass" hidden>
+          <span id="resetLabel" role="status"></span><span id="resetCountdown" aria-hidden="true"></span>
+        </p>
+        <p id="bothDownNotice" class="reset-notice both-down-notice glass" hidden>
+          <span>双方台下 · 裁判重启倒计时</span>
+          <span id="bothDownCountdown" role="timer"></span>
+        </p>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="hud-button glass" id="openReplay">
+          <svg class="icon" aria-hidden="true"><use href="#icon-folder"/></svg>打开回放
+        </button>
+        <button type="button" class="hud-button glass" id="panelToggle" aria-expanded="false" aria-controls="details">
+          <svg class="icon" aria-hidden="true"><use href="#icon-observe"/></svg>观测
+        </button>
+        <input id="file" type="file" accept=".json,.gz,application/json,application/gzip" hidden>
+      </div>
+    </header>
+    <div class="hud-notices">
+      <p id="loadError" class="load-error glass" role="alert" hidden></p>
+      <div id="mapViewNotice" class="annotation glass" hidden>二维场地示意 · 橙色菱形标记掉件位置</div>
+      <ol id="scoreFeed" class="score-feed" aria-label="近期得分" hidden></ol>
+      <div id="annotation" class="annotation glass" hidden></div>
+    </div>
+    <div id="empty" class="empty glass">
+      <strong>打开一场对局</strong>
+      <span>选择裁判生成的 .json 或 .json.gz 回放</span>
+    </div>
+    <section id="matchResult" class="match-result" aria-labelledby="resultTitle" hidden>
+      <div id="resultConfetti" class="result-confetti" aria-hidden="true"></div>
+      <div class="result-card">
+        <div class="result-copy">
+          <p class="result-kicker">终场结果</p>
+          <h1 id="resultTitle" aria-live="polite"></h1>
+          <p id="resultReason" class="result-reason" hidden></p>
+          <dl id="resultIdentity" class="result-identity">
+            <div><dt>车辆</dt><dd id="resultVehicle"></dd></div>
+            <div><dt>队伍</dt><dd id="resultEntrant"></dd></div>
+          </dl>
+          <div class="result-score" aria-label="场上比分">
+            <span><small>蓝方场上得分</small><b id="resultBlue"></b></span>
+            <i aria-hidden="true"></i>
+            <span><small>黄方场上得分</small><b id="resultYellow"></b></span>
+          </div>
+          <p id="resultPoints" class="result-reason" hidden></p>
+        </div>
+        <div id="resultHero" class="result-hero">
+          <canvas id="resultVehicleImage" role="img"></canvas>
+        </div>
+        <button type="button" id="closeResult" class="result-close" aria-label="关闭终场结果">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+    </section>
+    <aside class="inset" id="inset" aria-label="辅助机位" hidden>
+      <button type="button" id="insetToggle" class="inset-toggle glass" aria-expanded="true"
+        aria-controls="insetViews" aria-label="收起辅助机位">
+        <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>机位
+        <svg class="icon inset-chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+      </button>
+      <div id="insetViews" class="inset-views">
+        <div class="inset-viewport" data-inset="top" role="img" aria-label="擂台俯视图"><span aria-hidden="true">俯视</span></div>
+        <div class="inset-viewport" data-inset="arena" role="img" aria-label="固定全场视角"><span aria-hidden="true">全场</span></div>
+      </div>
+    </aside>
+    <footer class="hud-footer">
+      <button type="button" id="showResult" class="show-result glass" hidden>终场结果</button>
+      <div class="cameras glass" role="group" aria-label="主画面机位">
+        <button type="button" data-camera="follow" aria-pressed="true">双车跟随</button>
+        <button type="button" data-camera="arena" aria-pressed="false">全场</button>
+        <button type="button" data-camera="top" aria-pressed="false">俯视</button>
+        <button type="button" data-camera="blue" aria-pressed="false">蓝车</button>
+        <button type="button" data-camera="yellow" aria-pressed="false">黄车</button>
+        <button type="button" data-camera="free" aria-pressed="false" hidden>自由视角</button>
+      </div>
+      <p class="free-camera-help glass" id="freeCameraHelp" hidden>拖动转头 · 滚轮前后 · WASD 移动 · Q 降 / E 升</p>
+      <div class="transport glass" aria-label="播放控制">
+        <div class="transport-buttons">
+          <button type="button" id="prev" title="后退一步（左方向键）" aria-label="后退一步" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg>
+          </button>
+          <button id="play" class="play" type="button" title="播放或暂停（空格）" aria-label="播放" disabled>
+            <svg class="icon" aria-hidden="true"><use id="playIcon" href="#icon-play"/></svg>
+          </button>
+          <button type="button" id="next" title="前进一步（右方向键）" aria-label="前进一步" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg>
+          </button>
+        </div>
+        <div class="scrub">
+          <div id="markers" aria-label="时间轴事件"></div>
+          <input id="seek" type="range" min="0" value="0" max="120000" step="1" aria-label="播放进度" disabled>
+        </div>
+        <div class="transport-meta">
+          <div class="elapsed"><output id="elapsed" aria-label="已播放时间">00:00.00</output><span id="duration"></span></div>
+          <label class="speed">
+            <select id="speed" aria-label="播放速度" disabled><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </label>
+          <button type="button" id="audioToggle" class="sound-toggle" title="静音" aria-label="静音" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#icon-speaker"/></svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+    <aside id="details" class="details glass" aria-labelledby="panelTitle" hidden>
+      <div class="details-heading">
+        <div><h1 id="panelTitle">对局观测</h1><p id="fileName" class="file-name" hidden></p></div>
+        <button id="panelClose" class="icon-button" type="button" aria-label="关闭观测">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <div class="detail-switch" role="group" aria-label="观测内容">
+        <button type="button" data-detail="telemetry" aria-controls="telemetry" aria-pressed="true">比赛数据</button>
+        <button type="button" data-detail="history" aria-controls="history" aria-pressed="false">事件记录<span id="eventCount"></span></button>
+      </div>
+      <section id="telemetry" class="detail-content" aria-label="比赛数据">
+        <div class="perspectives" role="group" aria-label="观测视角">
+          <button type="button" data-perspective="referee" aria-pressed="true">裁判</button>
+          <button type="button" data-perspective="blue" aria-pressed="false">蓝方车载</button>
+          <button type="button" data-perspective="yellow" aria-pressed="false">黄方车载</button>
+          <button type="button" data-perspective="blue-crew" aria-pressed="false">蓝方场边</button>
+          <button type="button" data-perspective="yellow-crew" aria-pressed="false">黄方场边</button>
+        </div>
+        <div id="inspection" class="inspection-content">打开回放后查看车况和传感器。</div>
+      </section>
+      <section id="history" class="detail-content" aria-label="事件记录" hidden>
+        <div id="events" class="events">暂无记录</div>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

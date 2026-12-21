@@ -1,0 +1,12 @@
+diff --git a/2026/CombatCar_2026/code/CombatCar_Code/User/Task_Main.c b/2026/CombatCar_2026/code/CombatCar_Code/User/Task_Main.c
+--- a/2026/CombatCar_2026/code/CombatCar_Code/User/Task_Main.c
++++ b/2026/CombatCar_2026/code/CombatCar_Code/User/Task_Main.c
+@@ -32,7 +32,7 @@
+ #define TASKMAIN_TARGET_CONFIRMED_HOLD_MS     400U  /* 目标连续命中或大角度缠斗时，允许继续使用缓存目标的时间。 */
+ #define TASKMAIN_TARGET_CONFIRM_HIT_COUNT       3U  /* 连续命中达到该帧数后，认为目标比较可信。 */
+ #define TASKMAIN_TARGET_LARGE_ANGLE_HOLD_DEG   35   /* 近距离大角度互顶时，允许更长保活来继续抢角度。 */
+-#define TASKMAIN_TO_STAGE_EDGE_BLIND_MS       500U  /* 上台动作结束后短暂屏蔽近/远光电，避免刚上台误触发。 */
++#define TASKMAIN_TO_STAGE_EDGE_BLIND_MS         0U  /* 上台动作结束后立即恢复近/远光电。 */
+ 
+ /* 近距离纠缠 */
+ #define TASKMAIN_CLOSE_COMBAT_DISTANCE_MM    1000U  /* 近距离纠缠范围，在该距离内优先边走边急转。 */

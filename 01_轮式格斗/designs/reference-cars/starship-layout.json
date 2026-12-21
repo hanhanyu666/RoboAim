@@ -1,0 +1,356 @@
+{
+  "name": "星河战舰·参赛样例",
+  "shovel": "fixed",
+  "assist": "rear",
+  "motor": "torque",
+  "battery": "high",
+  "color": "#204369",
+  "accent_color": "#5bd1ca",
+  "block": [
+    0.7,
+    0.65
+  ],
+  "design": {
+    "wheels": {
+      "wheelbase": 0.127,
+      "track": 0.2346,
+      "diameter": 0.067,
+      "width": 0.04
+    },
+    "modules": {
+      "drive": [
+        -0.015,
+        0,
+        0.017
+      ],
+      "battery": [
+        -0.053,
+        0,
+        0.055
+      ],
+      "battery_yaw": 1.57079632679
+    },
+    "parts": [
+      {
+        "frame": "body",
+        "shape": "box",
+        "material": "carbon_fiber",
+        "pos": [
+          0.009,
+          0,
+          -0.009
+        ],
+        "size": [
+          0.193,
+          0.175,
+          0.004
+        ]
+      },
+      {
+        "frame": "body",
+        "shape": "box",
+        "material": "carbon_fiber",
+        "pos": [
+          -0.029,
+          0,
+          0.048
+        ],
+        "size": [
+          0.141,
+          0.164,
+          0.004
+        ]
+      },
+      {
+        "frame": "body",
+        "shape": "box",
+        "material": "carbon_fiber",
+        "pos": [
+          -0.048,
+          0,
+          0.083
+        ],
+        "size": [
+          0.079,
+          0.107,
+          0.003
+        ]
+      },
+      {
+        "frame": "body",
+        "shape": "box",
+        "material": "pla",
+        "pos": [
+          -0.061,
+          0.075,
+          0.025
+        ],
+        "size": [
+          0.08,
+          0.008,
+          0.065
+        ],
+        "yaw": 0.16
+      },
+      {
+        "frame": "body",
+        "shape": "box",
+        "material": "pla",
+        "pos": [
+          -0.061,
+          -0.075,
+          0.025
+        ],
+        "size": [
+          0.08,
+          0.008,
+          0.065
+        ],
+        "yaw": -0.16
+      },
+      {
+        "frame": "body",
+        "shape": "profile",
+        "material": "pa6_cf",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.177
+        ],
+        "outline": [
+          [
+            0.08,
+            -0.036
+          ],
+          [
+            0.146,
+            -0.052
+          ],
+          [
+            0.143,
+            -0.044
+          ],
+          [
+            0.089,
+            -0.025
+          ]
+        ]
+      },
+      {
+        "frame": "body",
+        "shape": "profile",
+        "material": "pla",
+        "surface": "skid",
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.156
+        ],
+        "outline": [
+          [
+            -0.142,
+            0.006
+          ],
+          [
+            -0.09,
+            -0.05
+          ],
+          [
+            -0.063,
+            -0.05
+          ],
+          [
+            -0.13,
+            0.013
+          ]
+        ]
+      }
+    ]
+  },
+  "sensors": [
+    {
+      "kind": "lidar",
+      "id": "body",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          -0.047,
+          0,
+          0.089
+        ],
+        "dir": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "tag",
+      "id": "body",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.032,
+          0,
+          0.081
+        ],
+        "dir": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "edge",
+      "id": "near_left",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.105,
+          0.079,
+          -0.041
+        ],
+        "dir": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "edge",
+      "id": "near_right",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.105,
+          -0.079,
+          -0.041
+        ],
+        "dir": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "edge_yellow",
+      "id": "far_left",
+      "mount": "shovel",
+      "ray": {
+        "pos": [
+          0.134,
+          0.066,
+          -0.045
+        ],
+        "dir": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "edge_yellow",
+      "id": "far_right",
+      "mount": "shovel",
+      "ray": {
+        "pos": [
+          0.134,
+          -0.066,
+          -0.045
+        ],
+        "dir": [
+          0,
+          0,
+          -1
+        ]
+      }
+    },
+    {
+      "kind": "laser",
+      "id": "front",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.101,
+          0,
+          -0.024
+        ],
+        "dir": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "laser",
+      "id": "rear",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          -0.079,
+          0,
+          -0.024
+        ],
+        "dir": [
+          -1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "laser",
+      "id": "left",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.004,
+          0.109,
+          -0.024
+        ],
+        "dir": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "laser",
+      "id": "right",
+      "mount": "body",
+      "ray": {
+        "pos": [
+          0.004,
+          -0.109,
+          -0.024
+        ],
+        "dir": [
+          0,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "kind": "imu",
+      "pos": [
+        -0.025,
+        0.052,
+        0.052
+      ]
+    }
+  ]
+}

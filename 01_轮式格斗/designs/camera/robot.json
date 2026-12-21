@@ -1,0 +1,94 @@
+{
+  "name": "视觉板样车",
+  "start_poses": {"A": [0, -0.035, 180], "B": [0, 0.035, 180]},
+  "shovel": "fixed",
+  "assist": "rear",
+  "motor": "torque",
+  "battery": "high",
+  "color": "graphite",
+  "accent_color": "#7bc9c2",
+  "design": {
+    "wheels": {"wheelbase": 0.174, "track": 0.224, "diameter": 0.068, "width": 0.026},
+    "modules": {"drive": [-0.054, 0, 0.0595], "battery": [-0.07, -0.04, 0.025]},
+    "parts": [
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [0, 0, 0], "size": [0.25, 0.176, 0.006]},
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [-0.003, 0, 0.054], "size": [0.244, 0.164, 0.006]},
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [-0.107, 0.055, 0.027], "size": [0.012, 0.014, 0.048]},
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [0.018, -0.058, 0.027], "size": [0.01, 0.014, 0.048]},
+      {
+        "frame": "body",
+        "shape": "profile",
+        "material": "polymer",
+        "pos": [0, 0, 0],
+        "size": [0.17],
+        "outline": [[0.121, 0.008], [0.146, -0.048], [0.147, -0.043], [0.126, 0.011]]
+      },
+      {
+        "frame": "body",
+        "shape": "profile",
+        "material": "polymer",
+        "pos": [0, 0, 0],
+        "size": [0.165],
+        "surface": "skid",
+        "outline": [[-0.147, 0.015], [-0.147, 0.002], [-0.109, -0.048], [-0.1, -0.048], [-0.12, 0.01]]
+      },
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [0.107, 0.063, 0.0845], "size": [0.018, 0.019, 0.055]},
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [0.1, 0.063, 0.1145], "size": [0.030, 0.032, 0.005]},
+      {"frame": "body", "shape": "box", "material": "polymer", "pos": [0.097, 0.064, 0.137974], "size": [0.018, 0.045, 0.041947]}
+    ]
+  },
+  "sensors": [
+    {"kind": "camera", "ray": {"pos": [0.117, 0.063, 0.18430704], "dir": [1, 0, 0]}},
+    {"kind": "imu", "pos": [0.052, -0.077, 0.058]}
+  ],
+  "hardware": {
+    "controller": {"kind": "stm32h7", "pos": [0.066, -0.042, 0.0595], "mount": 1},
+    "mounts": {"drive": 1, "battery": 0},
+    "fasteners": {
+      "battery": "hook_loop", "drive": "hook_loop", "controller": "hook_loop",
+      "traction": {"method": "screws", "nut": "lock_nut"}, "logic": "hot_glue", "control": "hot_glue",
+      "imu/body": "hot_glue", "camera/body": "hook_loop"
+    },
+    "modules": {
+      "traction": {"kind": "24v", "pos": [0.046, 0.032, 0.0225], "mount": 0},
+      "logic": {"kind": "5v", "pos": [0.049, 0.049, 0.067], "mount": 1},
+      "control": {"kind": "3v3", "pos": [0.094, 0, 0.064], "mount": 1}
+    },
+    "wires": [
+      {"from": "battery.out", "to": "traction.in"},
+      {
+        "from": "traction.out",
+        "to": "drive.power",
+        "via": [[0.133, 0.032, 0.023], [0.133, 0.032, 0.106], [-0.129, 0.032, 0.106], [-0.129, 0, 0.106]]
+      },
+      {"from": "battery.out", "to": "logic.in", "via": [[-0.0235, -0.091, 0.025], [-0.0235, -0.091, 0.104], [0.015, 0.049, 0.104]]},
+      {"from": "battery.out", "to": "control.in", "via": [[-0.0235, -0.091, 0.025], [-0.0235, -0.091, 0.106], [0.0625, 0, 0.106]]},
+      {"from": "control.out", "to": "controller.power", "via": [[0.1255, 0, 0.102], [0.0217, -0.042, 0.102]]},
+      {"from": "logic.out", "to": "imu/body.power", "via": [[0.083, 0.049, 0.108], [0.042, -0.077, 0.104]]},
+      {"from": "controller.pwm1", "to": "drive.left", "via": [[0.042, -0.06845, 0.101], [-0.0865, 0.057, 0.101]]},
+      {"from": "controller.pwm2", "to": "drive.right", "via": [[0.04885, -0.06845, 0.099], [-0.0215, 0.057, 0.099]]},
+      {
+        "to": "motor.front_left",
+        "from": "drive.front_left",
+        "via": [[0.018, -0.01746, 0.099], [0.027, 0.093, 0.099], [0.027, 0.093, -0.013], [0.027, 0.020, -0.013]]
+      },
+      {
+        "to": "motor.front_right",
+        "from": "drive.front_right",
+        "via": [[0.018, -0.00582, 0.099], [0.027, -0.093, 0.099], [0.027, -0.093, -0.013], [0.027, -0.020, -0.013]]
+      },
+      {
+        "to": "motor.rear_left",
+        "from": "drive.rear_left",
+        "via": [[0.018, 0.00582, 0.099], [-0.027, 0.093, 0.099], [-0.027, 0.093, -0.013], [-0.027, 0.020, -0.013]]
+      },
+      {
+        "to": "motor.rear_right",
+        "from": "drive.rear_right",
+        "via": [[0.018, 0.01746, 0.099], [-0.027, -0.093, 0.099], [-0.027, -0.093, -0.013], [-0.027, -0.020, -0.013]]
+      },
+      {"from": "controller.uart1", "to": "camera/body.data", "via": [[0.042, -0.01555, 0.101], [0.046, 0.063, 0.104], [0.046, 0.104, 0.151], [0.113, 0.104, 0.151], [0.113, 0.103, 0.175], [0.115, 0.0928, 0.174307]]},
+      {"from": "controller.uart2", "to": "imu/body.data", "via": [[0.04885, -0.01555, 0.097], [0.046, -0.077, 0.097]]}
+    ]
+  }
+}

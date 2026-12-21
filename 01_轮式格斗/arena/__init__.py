@@ -1,0 +1,1 @@
+"""Wheel robot arena."""

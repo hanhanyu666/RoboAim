@@ -1,0 +1,11 @@
+{
+  "name": "长铲 · ADC",
+  "chassis": "short",
+  "shovel": "lift",
+  "assist": "front",
+  "motor": "endurance",
+  "battery": "light",
+  "color": "ivory",
+  "block": [0.65, 0.32],
+  "sensors": [{"kind":"adc"}, {"kind":"edge","mount":"shovel"}, {"kind":"gray","mount":"body"}]
+}

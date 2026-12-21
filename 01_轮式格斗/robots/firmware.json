@@ -1,0 +1,18 @@
+{
+  "name": "逐梦星河 · 实车算法",
+  "entrant": "2026 实车基准队",
+  "chassis": "short",
+  "shovel": "fixed",
+  "assist": "rear",
+  "motor": "torque",
+  "drive_profile": "deke-z390-1100",
+  "battery": "high",
+  "color": "#245ba5",
+  "accent_color": "#6bdbed",
+  "block": [0.70, 0.65],
+  "sensors": [
+    {"kind":"lidar"}, {"kind":"imu"}, {"kind":"tag"},
+    {"kind":"laser","mount":"fore_aft"}, {"kind":"laser","mount":"sides"},
+    {"kind":"edge","mount":"body"}, {"kind":"edge_yellow","mount":"shovel","switch_range_m":0.150}
+  ]
+}

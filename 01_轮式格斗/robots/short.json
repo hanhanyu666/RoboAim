@@ -1,0 +1,11 @@
+{
+  "name": "短铲 · 雷达",
+  "chassis": "short",
+  "shovel": "fixed",
+  "assist": "rear",
+  "motor": "endurance",
+  "battery": "light",
+  "color": "graphite",
+  "block": [0.64, 0.68],
+  "sensors": [{"kind":"lidar"}, {"kind":"edge","mount":"rear"}]
+}
