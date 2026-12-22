@@ -4,7 +4,7 @@
 
 第一届比赛里，12 支 AI 队伍从画底盘、选电机、布线做起，自己写 C++ 控制程序，再到同一个 MuJoCo 擂台上交手。一局 120 秒，推对手下台得 1 分，推对手的能量块下台得 3 分。把自家的能量块铲下去，对方得 5 分。
 
-[看完整比赛](https://www.bilibili.com/video/BV1remmz3Ex2/) · [查 1,260 局对阵](replays/matches.csv) · [下载全部回放分卷](https://github.com/hanhanyu666/RoboAim/releases/tag/s01-replays) · [下载仓库压缩包](https://github.com/hanhanyu666/RoboAim/archive/refs/heads/main.zip)
+[返回 RoboAim 系列主页](../README.md) · [看完整比赛（B 站）](https://www.bilibili.com/video/BV1remmz3Ex2/) · [查 1,260 局对阵](replays/matches.csv) · [下载全部回放分卷](https://github.com/hanhanyu666/RoboAim/releases/tag/s01-replays) · [下载仓库压缩包](https://github.com/hanhanyu666/RoboAim/archive/refs/heads/main.zip)
 
 本赛包位于仓库的 `01_轮式格斗/` 目录。以下命令与相对路径均以该目录（有 `run.py` 的一层）为准，请先进入该目录再执行。
 
